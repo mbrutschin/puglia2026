@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puglia & Salento — Roteiro 7 Dias</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --paper: #ffffff;
+    --ink: #1a1612;
+    --muted: #7a7165;
+    --border: #e8e3db;
+    --gold: #c4923a;
+    --gold-light: #f5ead6;
+    --teal: #2a7566;
+    --teal-light: #dff0ea;
+    --coral: #c45a3a;
+    --coral-light: #f5e4dc;
+    --plum: #7a4a7a;
+    --plum-light: #f0e6f0;
+    --sky: #2a5a7a;
+    --sky-light: #ddeef5;
+    --sand: #8a7055;
+    --sand-light: #f5eee3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--ink);
+    color: #f5f0e8;
+    padding: 64px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,146,58,0.2);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,146,58,0.15);
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: rgba(245,240,232,0.6);
+    margin-top: 20px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* SUMMARY BAR */
+  .summary {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+  }
+  .summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .summary-item .label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .summary-item .value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ALERT BANNER */
+  .alert-banner {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    margin: 24px 40px;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-banner .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 40px 80px; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin: 32px 0 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 10px 18px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .tab-panel { display: none; padding-top: 28px; }
+  .tab-panel.active { display: block; }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .day-header:hover { background: #faf8f4; }
+  .day-num-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .day-num-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .day-num-box .word {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .day-info { flex: 1; }
+  .day-date { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .day-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; margin-top: 2px; }
+  .day-sleep { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .day-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .chevron { font-size: 18px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .day-body { display: none; border-top: 1px solid var(--border); }
+  .day-body.open { display: block; }
+  .day-body-inner { padding: 24px; display: grid; gap: 24px; }
+
+  /* SECTIONS */
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ACTIVITY ITEMS */
+  .activity-list { display: flex; flex-direction: column; gap: 8px; }
+  .activity {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .activity .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .activity.highlight .dot { background: var(--gold); }
+
+  /* RESTAURANTS */
+  .resto-grid { display: grid; gap: 10px; }
+  .resto-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .resto-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .resto-info { flex: 1; }
+  .resto-name { font-weight: 500; font-size: 13px; }
+  .resto-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .resto-price {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+
+  /* TICKETS */
+  .ticket-card {
+    background: var(--gold-light);
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .ticket-icon { font-size: 20px; flex-shrink: 0; }
+  .ticket-info { flex: 1; }
+  .ticket-name { font-weight: 500; font-size: 13px; color: var(--ink); }
+  .ticket-detail { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .ticket-price {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--gold);
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  /* TIP */
+  .tip {
+    background: var(--sky-light);
+    border-left: 3px solid var(--sky);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    gap: 8px;
+  }
+
+  /* COLOR SCHEMES */
+  .d1 { background: var(--teal-light); }
+  .d1 .num { color: var(--teal); }
+  .d1 .day-title { }
+  .badge-d1 { background: var(--teal-light); color: var(--teal); }
+
+  .d2 { background: var(--sky-light); }
+  .d2 .num { color: var(--sky); }
+  .badge-d2 { background: var(--sky-light); color: var(--sky); }
+
+  .d3 { background: var(--plum-light); }
+  .d3 .num { color: var(--plum); }
+  .badge-d3 { background: var(--plum-light); color: var(--plum); }
+
+  .d4 { background: var(--gold-light); }
+  .d4 .num { color: var(--gold); }
+  .badge-d4 { background: var(--gold-light); color: #8a6020; }
+
+  .d5 { background: var(--teal-light); }
+  .d5 .num { color: var(--teal); }
+  .badge-d5 { background: var(--teal-light); color: var(--teal); }
+
+  .d6 { background: var(--coral-light); }
+  .d6 .num { color: var(--coral); }
+  .badge-d6 { background: var(--coral-light); color: var(--coral); }
+
+  .d7 { background: var(--sand-light); }
+  .d7 .num { color: var(--sand); }
+  .badge-d7 { background: var(--sand-light); color: var(--sand); }
+
+  /* COST PANEL */
+  .cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .cost-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .cost-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .cost-value { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; margin-top: 4px; color: var(--ink); }
+  .cost-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .cost-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cost-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .cost-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .cost-table tr:last-child td { border-bottom: none; }
+  .cost-table .total td { font-weight: 600; background: var(--gold-light); }
+  .cost-table .cat { color: var(--muted); font-size: 12px; }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    accent-color: var(--teal);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .check-item label { cursor: pointer; line-height: 1.4; }
+  .check-item label span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .check-item:has(input:checked) {
+    background: var(--teal-light);
+    border-color: var(--teal);
+    opacity: 0.7;
+  }
+  .check-item:has(input:checked) label { text-decoration: line-through; color: var(--muted); }
+
+  /* MAP SECTION */
+  .map-section {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .map-header { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+  .map-header h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; }
+  .route-visual {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .route-stop {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+  }
+  .route-stop::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 32px;
+    bottom: -8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .route-stop:last-child::before { display: none; }
+  .stop-dot {
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .stop-info { flex: 1; padding-bottom: 24px; }
+  .stop-name { font-weight: 500; font-size: 14px; }
+  .stop-days { font-size: 12px; color: var(--muted); }
+  .stop-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .stop-tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 32px; }
+    .hero h1 { font-size: 32px; }
+    .summary { padding: 16px 20px; }
+    .container { padding: 0 20px 60px; }
+    .alert-banner { margin: 16px 20px; }
+    .day-header { padding: 16px 18px; gap: 12px; }
+    .day-body-inner { padding: 18px; }
+    .cost-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Roteiro de Viagem</div>
+  <h1>Puglia &amp; <em>Salento</em></h1>
+  <div class="hero-meta">
+    <span>📅 27 mai – 02 jun 2025</span>
+    <span>🗓️ 7 dias</span>
+    <span>✈️ Bari</span>
+    <span>🚗 Carro a partir do dia 3</span>
+  </div>
+</div>
+
+<div class="summary">
+  <div class="summary-item">
+    <span class="label">Base 1–2</span>
+    <span class="value">Polignano a Mare</span>
+  </div>
+  <div class="summary-item">
+    <span class="label">Base 3</span>
+    <span class="value">Matera</span>
+  </div>
+  <div class="summary-item">
+    <span class="label">Base 4–6</span>
+    <span class="value">Otranto</span>
+  </div>
+  <div class="summary-item">
+    <span class="label">Km rodados</span>
+    <span class="value">~400 km</span>
+  </div>
+  <div class="summary-item">
+    <span class="label">Custo estimado</span>
+    <span class="value">~€1.000–1.300</span>
+  </div>
+</div>
+
+<div class="alert-banner" style="max-width:900px;margin:24px auto;margin-left:40px;margin-right:40px;">
+  <span class="icon">🎟️</span>
+  <span><strong>Reserve com antecedência:</strong> passeio de barco em Otranto (Dia 6) e tour guiado em Matera (Dia 3/4) podem esgotar em maio/junho. Links de reserva indicados em cada dia.</span>
+</div>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('roteiro')">Roteiro Dia a Dia</button>
+    <button class="tab-btn" onclick="showTab('rota')">Rota &amp; Cidades</button>
+    <button class="tab-btn" onclick="showTab('custos')">Custos</button>
+    <button class="tab-btn" onclick="showTab('checklist')">Checklist de Reservas</button>
+  </div>
+
+  <!-- ======================== ROTEIRO ======================== -->
+  <div id="tab-roteiro" class="tab-panel active">
+
+    <!-- DIA 1 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-num-box d1"><span class="num">1</span><span class="word">dia</span></div>
+        <div class="day-info">
+          <div class="day-date">27 mai · quarta</div>
+          <div class="day-title">Chegada → Polignano a Mare</div>
+          <div class="day-sleep">🛏️ Dorme: Polignano a Mare</div>
+        </div>
+        <span class="day-badge badge-d1">Chegada</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="day-body-inner">
+          <div>
+            <div class="section-title">Transporte</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Chegada em Bari — Aeroporto Karol Wojtyła</div>
+              <div class="activity"><span class="dot"></span>Trem Bari Centrale → Polignano a Mare (~30 min, ~€3)</div>
+              <div class="activity"><span class="dot"></span>Check-in e descanso</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Tarde — primeiras impressões</div>
+            <div class="activity-list">
+              <div class="activity highlight"><span class="dot"></span>Lama Monachile — a foto clássica do mirante sobre a praia</div>
+              <div class="activity"><span class="dot"></span>Cala Paura — praia acessível para relaxar após o voo</div>
+              <div class="activity"><span class="dot"></span>Passear pelas ruelas do centro histórico</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🍽️ Restaurantes recomendados</div>
+            <div class="resto-grid">
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--teal-light);">🐟</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJS460kOzLRxMRQJY2dvGdLTc" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Ristorante il Cavo ↗</a></div>
+                  <div class="resto-desc">Vista deslumbrante, frutos do mar, caverna na falésia. Um dos mais famosos e instagramáveis.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€€ ~€40pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--sky-light);">🌊</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJM1G9jezLRxMREZ_FmoKdDHk" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Meraviglioso ↗</a></div>
+                  <div class="resto-desc">Vista panorâmica, excelente custo-benefício, frutos do mar e pasta fresca. Nota 9/10 no TheFork.</div>
+                </div>
+                <div class="resto-price" style="background:var(--teal-light);color:var(--teal);">€€ ~€25pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--sand-light);">🍕</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJDc7nrJTLRxMRvSegkJhFeq0" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Ristorante Antiche Mura ↗</a></div>
+                  <div class="resto-desc">Dentro das muralhas históricas, cozinha pugliana tradicional. Ótimo para jantar tranquilo.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€€ ~€40pp</div>
+              </div>
+            </div>
+          </div>
+          <div class="tip">💡 Polignano é pequena — reserve mesa para o jantar com antecedência pelo TheFork ou direto no restaurante.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 2 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-num-box d2"><span class="num">2</span><span class="word">dia</span></div>
+        <div class="day-info">
+          <div class="day-date">28 mai · quinta</div>
+          <div class="day-title">Monopoli + Beach Day</div>
+          <div class="day-sleep">🛏️ Dorme: Polignano a Mare</div>
+        </div>
+        <span class="day-badge badge-d2">Praia</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="day-body-inner">
+          <div>
+            <div class="section-title">Manhã — Monopoli</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Trem Polignano → Monopoli (~10 min, ~€2)</div>
+              <div class="activity highlight"><span class="dot"></span>Porto Ghiacciolo — praia de pedras com água cristalina e menos turistas</div>
+              <div class="activity highlight"><span class="dot"></span>Cala Porta Vecchia — perto do centro histórico, ótima para nadar</div>
+              <div class="activity"><span class="dot"></span>Passeio pelo centro de Monopoli — mais tranquilo que Polignano</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Tarde — Volta a Polignano</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Volta de trem</div>
+              <div class="activity"><span class="dot"></span>Beach club tranquilo em Polignano ou descanso</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🍽️ Almoço em Monopoli</div>
+            <div class="resto-grid">
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--coral-light);">🍝</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJfzSS7yU1RhMRnJ9ZHXPQMUU" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Trattoria da Bepi ↗</a></div>
+                  <div class="resto-desc">Trattoria familiar no centro, orecchiette al ragù, muito frequentado por locais.</div>
+                </div>
+                <div class="resto-price" style="background:var(--teal-light);color:var(--teal);">€ ~€15pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--sky-light);">🦑</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJ8eIAUS81RhMRyykno8WDNMk" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Il Guazzetto ↗</a></div>
+                  <div class="resto-desc">Frutos do mar frescos, vista para o porto antigo. Almoço descontraído com bom peixe.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€ ~€25pp</div>
+              </div>
+            </div>
+          </div>
+          <div class="tip">💡 Monopoli tem praias de pedra com menos gente que Polignano — ideal para quem quer nadar com calma.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 3 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-num-box d3"><span class="num">3</span><span class="word">dia</span></div>
+        <div class="day-info">
+          <div class="day-date">29 mai · sexta</div>
+          <div class="day-title">Polignano → Bari → Matera</div>
+          <div class="day-sleep">🛏️ Dorme: Matera</div>
+        </div>
+        <span class="day-badge badge-d3">Rota cultural</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="day-body-inner">
+          <div>
+            <div class="section-title">Manhã — Transporte</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Trem Polignano → Bari (~30 min)</div>
+              <div class="activity"><span class="dot"></span>Retirar carro alugado em Bari (locadoras no aeroporto e na cidade)</div>
+              <div class="activity"><span class="dot"></span>Bari → Matera: ~65 km, ~1h15 pela SS96</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Tarde — Chegada em Matera</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Check-in no hotel (preferencialmente nos Sassi)</div>
+              <div class="activity highlight"><span class="dot"></span>Explorar livremente os Sassi — Sasso Barisano e Sasso Caveoso</div>
+              <div class="activity"><span class="dot"></span>Subir à Cattedrale di Matera (Duomo) para vista panorâmica</div>
+              <div class="activity"><span class="dot"></span>Mirante Belvedere Murgia Timone ao entardecer (de carro ~15 min)</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🎟️ Ingressos — reserve antes</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="ticket-card">
+                <span class="ticket-icon">🏛️</span>
+                <div class="ticket-info">
+                  <div class="ticket-name">Casa Grotta di Vico Solitario</div>
+                  <div class="ticket-detail">Caverna-museu mostrando como famílias de 11 pessoas viviam num único ambiente. Audioguia em português incluído.</div>
+                </div>
+                <div class="ticket-price">€8</div>
+              </div>
+              <div class="ticket-card">
+                <span class="ticket-icon">🗺️</span>
+                <div class="ticket-info">
+                  <div class="ticket-name">Sassi City Card (opcional)</div>
+                  <div class="ticket-detail">Entrada em 3 igrejas rupestres + Casa Grotta + Museu MATA + Palombaro Caveoso. Vale se ficar 2 dias.</div>
+                </div>
+                <div class="ticket-price">~€25</div>
+              </div>
+              <div class="ticket-card">
+                <span class="ticket-icon">🚶</span>
+                <div class="ticket-info">
+                  <div class="ticket-name">Tour guiado pelos Sassi (recomendado)</div>
+                  <div class="ticket-detail">2–3h com guia local. Disponível no GetYourGuide e Civitatis. Reservar com antecedência — esgota em alta temporada.</div>
+                </div>
+                <div class="ticket-price">€20–30pp</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🍽️ Jantar em Matera</div>
+            <div class="resto-grid">
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--plum-light);">🕯️</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJXXuJPNl-RxMRbC9Qrp9brc4" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Baccanti ↗</a></div>
+                  <div class="resto-desc">Restaurante em caverna de pedra, ambiente íntimo, culinária lucaniana refinada. Polvo cozido lento com molho de tomate e azeitona.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€€ ~€45pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--teal-light);">🫙</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJO6Ufetx-RxMRBNI1Bv3jDwk" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Trattoria del Caveoso ↗</a></div>
+                  <div class="resto-desc">No coração dos Sassi. Cavatelli com peperoni cruschi, fave e cicoria. Reserve com antecedência — fecha às quartas.</div>
+                </div>
+                <div class="resto-price" style="background:var(--teal-light);color:var(--teal);">€€ ~€30pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--sky-light);">🍷</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJ01wXb9x-RxMRgN_cqsvyUrU" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Soul Kitchen ↗</a></div>
+                  <div class="resto-desc">Interpretação moderna da cozinha da Basilicata. Risoto com cogumelos e aspargos, tiramisu excepcional.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€€ ~€40pp</div>
+              </div>
+            </div>
+          </div>
+          <div class="tip">💡 Dia mais cultural da viagem. Matera é Patrimônio da UNESCO e um dos lugares habitados mais antigos do mundo (~9.000 anos).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 4 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-num-box d4"><span class="num">4</span><span class="word">dia</span></div>
+        <div class="day-info">
+          <div class="day-date">30 mai · sábado</div>
+          <div class="day-title">Matera → Lecce → Otranto</div>
+          <div class="day-sleep">🛏️ Dorme: Otranto</div>
+        </div>
+        <span class="day-badge badge-d4">Road trip</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="day-body-inner">
+          <div>
+            <div class="section-title">Manhã cedo — Matera</div>
+            <div class="activity-list">
+              <div class="activity highlight"><span class="dot"></span>Sassi na primeira luz — a iluminação de manhã nos Sassi é extraordinária</div>
+              <div class="activity"><span class="dot"></span>Café da manhã numa padaria local</div>
+              <div class="activity"><span class="dot"></span>Saída de Matera por volta das 10h</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Parada estratégica — Lecce (2–3h)</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Matera → Lecce: ~135 km, ~1h45</div>
+              <div class="activity highlight"><span class="dot"></span>Piazza del Duomo — o coração barroco de Lecce</div>
+              <div class="activity highlight"><span class="dot"></span>Basílica di Santa Croce — fachada barroca estonteante (entrada grátis)</div>
+              <div class="activity"><span class="dot"></span>Almoço no centro histórico</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🍽️ Almoço em Lecce</div>
+            <div class="resto-grid">
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--gold-light);">🫓</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJ0SbxxOYuRBMRIZxj2uGJd0c" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Alle Due Corti ↗</a></div>
+                  <div class="resto-desc">Trattoria histórica com receitas tradicionais salentinas. Ciceri e tria, pitta di patate. Muito frequentado por locais.</div>
+                </div>
+                <div class="resto-price" style="background:var(--teal-light);color:var(--teal);">€€ ~€20pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--coral-light);">🥗</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJvdc7reEuRBMRU8DxDbW9oCI" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Quanto Basta ↗</a></div>
+                  <div class="resto-desc">Cozinha contemporânea pugliana, boa relação qualidade/preço, perto do centro histórico.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€ ~€25pp</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Tarde — Chegada em Otranto</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Lecce → Otranto: ~45 km, ~40 min</div>
+              <div class="activity"><span class="dot"></span>Check-in em Otranto (~16h–17h)</div>
+              <div class="activity"><span class="dot"></span>Passeio pelo centrinho histórico</div>
+              <div class="activity highlight"><span class="dot"></span>Pôr do sol nas muralhas medievais com vista para o Adriático</div>
+            </div>
+          </div>
+          <div class="tip">💡 Lecce é chamada de "Florença do sul" pelo seu barroco extraordinário. Vale muito as 2–3h de parada.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 5 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-num-box d5"><span class="num">5</span><span class="word">dia</span></div>
+        <div class="day-info">
+          <div class="day-date">31 mai · domingo</div>
+          <div class="day-title">Praias incríveis de Otranto</div>
+          <div class="day-sleep">🛏️ Dorme: Otranto</div>
+        </div>
+        <span class="day-badge badge-d5">Dia de praia</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="day-body-inner">
+          <div>
+            <div class="section-title">Manhã — Baia dei Turchi</div>
+            <div class="activity-list">
+              <div class="activity highlight"><span class="dot"></span>Baia dei Turchi — a praia mais bonita de Otranto. Água cristalina, areia branca, pinhal. Chegar antes das 9h para pegar lugar.</div>
+              <div class="activity"><span class="dot"></span>Acesso grátis — estacionamento pago (~€5/dia), depois 10–15 min a pé pelo pinhal</div>
+              <div class="activity"><span class="dot"></span>Snorkeling espontâneo — a água é transparente até 10m de profundidade</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🎟️ Baia dei Turchi — sem ingresso</div>
+            <div class="ticket-card">
+              <span class="ticket-icon">🏖️</span>
+              <div class="ticket-info">
+                <div class="ticket-name">Baia dei Turchi — Área Natural Protegida</div>
+                <div class="ticket-detail">Entrada gratuita. Apenas estacionamento (~€5). Chegar cedo — fica lotada em junho/julho. Sem estrutura no local, leve água e comida.</div>
+              </div>
+              <div class="ticket-price">Grátis</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Tarde</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Spiaggia degli Alimini — praia mais estruturada com beach club (€15–25 por guarda-sol+espreguiçadeira)</div>
+              <div class="activity"><span class="dot"></span>OU: almoço e descanso de volta ao centro de Otranto</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Pôr do sol — imperdível</div>
+            <div class="activity-list">
+              <div class="activity highlight"><span class="dot"></span>Torre Sant'Andrea — rochas e arcos naturais com luz dourada. Um dos mais belos do Salento. (~25 min de Otranto de carro)</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🍽️ Janta em Otranto</div>
+            <div class="resto-grid">
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--coral-light);">🦞</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJA-a0iw9BRBMRcxQwrCnzsCQ" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Retro Gusto ↗</a></div>
+                  <div class="resto-desc">Recomendado pelo Michelin. Frutos do mar fresquíssimos, pasta fatta in casa, tartare de atum. Excelente custo-benefício. Reserve antes.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€€ ~€35pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--teal-light);">🍽️</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJl01SiooURBMRfGiaQk3foXw" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Icon Restaurant Otranto ↗</a></div>
+                  <div class="resto-desc">No coração do centro histórico perto do Castelo. Menu degustação ou à la carte com ingredientes locais. Vista bonita.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€€ ~€40pp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 6 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-num-box d6"><span class="num">6</span><span class="word">dia</span></div>
+        <div class="day-info">
+          <div class="day-date">01 jun · segunda</div>
+          <div class="day-title">Passeio de barco + Costa Sul</div>
+          <div class="day-sleep">🛏️ Dorme: Otranto</div>
+        </div>
+        <span class="day-badge badge-d6">Barco + Road trip</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="day-body-inner">
+          <div>
+            <div class="section-title">Manhã — Passeio de barco 🛥️</div>
+            <div class="activity-list">
+              <div class="activity highlight"><span class="dot"></span>Passeio de barco saindo do Porto di Otranto — 4h explorando a costa sul</div>
+              <div class="activity"><span class="dot"></span>Paradas para nadar em enseadas cristalinas</div>
+              <div class="activity highlight"><span class="dot"></span>Grotta della Zinzulusa — gruta marinha espetacular vista do mar</div>
+              <div class="activity"><span class="dot"></span>Grotta Azzurra e Grotta Palombara</div>
+              <div class="activity"><span class="dot"></span>Aperitivo a bordo incluído em alguns pacotes</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🎟️ Passeio de barco — reservar antes!</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="ticket-card">
+                <span class="ticket-icon">⛵</span>
+                <div class="ticket-info">
+                  <div class="ticket-name">Excursão compartilhada (grupo) — 4h</div>
+                  <div class="ticket-detail">Sai do Porto di Otranto. Operadores: Salento Gite in Barca, Holidoit. Máx 12 pessoas. Reservar pelo GetYourGuide ou direto.</div>
+                </div>
+                <div class="ticket-price">€75–90pp</div>
+              </div>
+              <div class="ticket-card">
+                <span class="ticket-icon">🚤</span>
+                <div class="ticket-info">
+                  <div class="ticket-name">Barco privativo (casal/grupo pequeno)</div>
+                  <div class="ticket-detail">Mais flexibilidade nas paradas. Preço por barco inteiro — compensa para grupos de 4+.</div>
+                </div>
+                <div class="ticket-price">€200–400/barco</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">Tarde — Road trip leve</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Santa Cesarea Terme — vila pitoresca com termas à beira-mar (~30 min de Otranto)</div>
+              <div class="activity"><span class="dot"></span>Castro — ótimo para almoço tardio com frutos do mar</div>
+              <div class="activity"><span class="dot"></span>Volta para Otranto à tarde</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title">🍽️ Almoço em Castro / Último jantar em Otranto</div>
+            <div class="resto-grid">
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--coral-light);">🐚</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJ4VYDOrRsRBMRU7Zjgug74F8" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Trattoria La Zinzulusa (Castro) ↗</a></div>
+                  <div class="resto-desc">Vista para a gruta, peixe fresquíssimo, muito frequentado por locais. Almoço à beira-mar.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€ ~€25pp</div>
+              </div>
+              <div class="resto-card">
+                <div class="resto-icon" style="background:var(--teal-light);">🌙</div>
+                <div class="resto-info">
+                  <div class="resto-name"><a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJ4wVxXg5BRBMRGK9hDtFIsq0" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted);">Peccato di Vino (Otranto/região) ↗</a></div>
+                  <div class="resto-desc">Restaurante familiar em Minervino (perto de Otranto), cozinha pugliana moderna em pedra exposta. Prosecco grátis na chegada.</div>
+                </div>
+                <div class="resto-price" style="background:var(--gold-light);color:#8a6020;">€€€ ~€35pp</div>
+              </div>
+            </div>
+          </div>
+          <div class="tip">💡 Reserve o barco com pelo menos 1–2 semanas de antecedência em maio/junho. Os passeios de manhã cedo têm mar mais calmo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 7 -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggle(this)">
+        <div class="day-num-box d7"><span class="num">7</span><span class="word">dia</span></div>
+        <div class="day-info">
+          <div class="day-date">02 jun · terça</div>
+          <div class="day-title">Volta para Bari — Partida</div>
+          <div class="day-sleep">✈️ Voo de volta</div>
+        </div>
+        <span class="day-badge badge-d7">Partida</span>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="day-body-inner">
+          <div>
+            <div class="section-title">Rota do dia</div>
+            <div class="activity-list">
+              <div class="activity"><span class="dot"></span>Saída de Otranto às ~8h</div>
+              <div class="activity"><span class="dot"></span>Otranto → Bari: ~170 km, ~2h30 pela SP366/SS16</div>
+              <div class="activity"><span class="dot"></span>Devolução do carro em Bari (aeroporto ou cidade)</div>
+              <div class="activity"><span class="dot"></span>Check-in e embarque</div>
+            </div>
+          </div>
+          <div class="tip">💡 Saindo às 8h, você chega em Bari por volta das 10h30 — sobra tempo de sobra para devolução do carro e segurança, mesmo para voos às 13h+.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- fim roteiro -->
+
+  <!-- ======================== ROTA ======================== -->
+  <div id="tab-rota" class="tab-panel">
+    <div class="map-section">
+      <div class="map-header">
+        <h3>Rota completa — Sul da Itália</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px">De norte para sul, voltando pelo mesmo eixo</p>
+      </div>
+      <div class="route-visual">
+
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--teal-light);color:var(--teal);">BRI</div>
+          <div class="stop-info">
+            <div class="stop-name">Bari</div>
+            <div class="stop-days">Chegada e partida · Aeroporto Karol Wojtyła</div>
+            <div class="stop-tags">
+              <span class="stop-tag">✈️ voo</span>
+              <span class="stop-tag">🚗 retirada do carro (dia 3)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--sky-light);color:var(--sky);">POL</div>
+          <div class="stop-info">
+            <div class="stop-name">Polignano a Mare</div>
+            <div class="stop-days">Dias 1–2 · ~30 min de trem de Bari</div>
+            <div class="stop-tags">
+              <span class="stop-tag">🚂 trem</span>
+              <span class="stop-tag">🏖️ praias</span>
+              <span class="stop-tag">📸 mirante</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--sky-light);color:var(--sky);">MON</div>
+          <div class="stop-info">
+            <div class="stop-name">Monopoli</div>
+            <div class="stop-days">Dia 2 (excursão) · ~10 min de trem de Polignano</div>
+            <div class="stop-tags">
+              <span class="stop-tag">🚂 trem</span>
+              <span class="stop-tag">🏖️ praias tranquilas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--plum-light);color:var(--plum);">MAT</div>
+          <div class="stop-info">
+            <div class="stop-name">Matera</div>
+            <div class="stop-days">Dia 3 (noite) e manhã do Dia 4 · 65 km de Bari (~1h15)</div>
+            <div class="stop-tags">
+              <span class="stop-tag">🚗 carro</span>
+              <span class="stop-tag">🏛️ UNESCO</span>
+              <span class="stop-tag">🪨 Sassi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--gold-light);color:#8a6020;">LEC</div>
+          <div class="stop-info">
+            <div class="stop-name">Lecce</div>
+            <div class="stop-days">Dia 4 (parada 2–3h) · 135 km de Matera (~1h45)</div>
+            <div class="stop-tags">
+              <span class="stop-tag">🚗 carro</span>
+              <span class="stop-tag">⛪ barroco</span>
+              <span class="stop-tag">🍝 almoço</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-stop">
+          <div class="stop-dot" style="background:var(--teal-light);color:var(--teal);">OTR</div>
+          <div class="stop-info">
+            <div class="stop-name">Otranto</div>
+            <div class="stop-days">Dias 4–6 · 45 km de Lecce (~40 min)</div>
+            <div class="stop-tags">
+              <span class="stop-tag">🚗 carro</span>
+              <span class="stop-tag">🏖️ praias</span>
+              <span class="stop-tag">⛵ barco</span>
+              <span class="stop-tag">🌅 pôr do sol</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-top:20px;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:20px 24px;">
+      <div class="section-title" style="margin-bottom:16px">Distâncias e tempos de carro</div>
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>Trecho</th>
+            <th>Distância</th>
+            <th>Tempo</th>
+            <th>Dia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bari → Matera</td><td>65 km</td><td>~1h15</td><td>Dia 3</td></tr>
+          <tr><td>Matera → Lecce</td><td>135 km</td><td>~1h45</td><td>Dia 4</td></tr>
+          <tr><td>Lecce → Otranto</td><td>45 km</td><td>~40 min</td><td>Dia 4</td></tr>
+          <tr><td>Otranto → Santa Cesarea</td><td>25 km</td><td>~30 min</td><td>Dia 6</td></tr>
+          <tr><td>Otranto → Torre Sant'Andrea</td><td>25 km</td><td>~25 min</td><td>Dia 5</td></tr>
+          <tr><td>Otranto → Bari (partida)</td><td>170 km</td><td>~2h30</td><td>Dia 7</td></tr>
+          <tr style="font-weight:600"><td>Total rodado (estimado)</td><td>~400 km</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================== CUSTOS ======================== -->
+  <div id="tab-custos" class="tab-panel">
+
+    <div class="cost-grid" style="margin-bottom:24px">
+      <div class="cost-card">
+        <div class="cost-label">Custo mínimo</div>
+        <div class="cost-value">€950</div>
+        <div class="cost-note">por pessoa (casal)</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-label">Custo médio</div>
+        <div class="cost-value">€1.200</div>
+        <div class="cost-note">por pessoa (casal)</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-label">Custo confortável</div>
+        <div class="cost-value">€1.500</div>
+        <div class="cost-note">por pessoa (casal)</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-label">Não inclui</div>
+        <div class="cost-value" style="font-size:16px;margin-top:8px">Voos + acomodação</div>
+        <div class="cost-note">estimativas abaixo separadas</div>
+      </div>
+    </div>
+
+    <div style="background:var(--paper);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--border)">
+        <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:400;">Detalhamento por categoria</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Valores por pessoa · casal dividindo carro e acomodação</div>
+      </div>
+      <table class="cost-table">
+        <thead>
+          <tr><th>Categoria</th><th>Econômico</th><th>Médio</th><th>Confortável</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🚗 Carro alugado (4 dias)<br><span class="cat">Dias 3–7, inclui seguro básico</span></td>
+            <td>€60–80pp</td>
+            <td>€90–110pp</td>
+            <td>€130pp</td>
+          </tr>
+          <tr>
+            <td>⛽ Gasolina (~400 km)<br><span class="cat">Estimativa €1,80/L, consumo médio</span></td>
+            <td colspan="2" style="text-align:center">~€55–65 total / ~€30pp</td>
+            <td>€30pp</td>
+          </tr>
+          <tr>
+            <td>🍽️ Alimentação (7 dias)<br><span class="cat">3 refeições/dia, 1 jantar bom/noite</span></td>
+            <td>€200pp</td>
+            <td>€280pp</td>
+            <td>€380pp</td>
+          </tr>
+          <tr>
+            <td>🎟️ Ingressos e passeios<br><span class="cat">Matera + barco + outras entradas</span></td>
+            <td>€80pp</td>
+            <td>€120pp</td>
+            <td>€150pp</td>
+          </tr>
+          <tr>
+            <td>🚂 Trens (Bari↔Polignano, etc.)<br><span class="cat">Trem de/para Polignano e Monopoli</span></td>
+            <td colspan="3" style="text-align:center">~€15–20pp total</td>
+          </tr>
+          <tr>
+            <td>🅿️ Estacionamentos<br><span class="cat">Centros históricos, praias</span></td>
+            <td colspan="3" style="text-align:center">~€30–50 total / ~€20pp</td>
+          </tr>
+          <tr>
+            <td>🛍️ Compras / extras<br><span class="cat">Gelato, souvenirs, limoncello</span></td>
+            <td>€50pp</td>
+            <td>€100pp</td>
+            <td>€150pp</td>
+          </tr>
+          <tr class="total">
+            <td><strong>TOTAL (excl. voos e hotel)</strong></td>
+            <td><strong>~€450pp</strong></td>
+            <td><strong>~€640pp</strong></td>
+            <td><strong>~€880pp</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:var(--paper);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--border)">
+        <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:400;">Acomodação (estimativa)</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Por quarto/apartamento para 2 pessoas</div>
+      </div>
+      <table class="cost-table">
+        <thead>
+          <tr><th>Destino</th><th>Noites</th><th>Econômico</th><th>Médio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Polignano a Mare</td><td>2</td><td>€80–100/nt</td><td>€130–180/nt</td></tr>
+          <tr><td>Matera (Sassi)</td><td>1</td><td>€90–120/nt</td><td>€150–220/nt</td></tr>
+          <tr><td>Otranto</td><td>3</td><td>€70–90/nt</td><td>€110–150/nt</td></tr>
+          <tr class="total">
+            <td><strong>Total hospedagem (6 noites)</strong></td>
+            <td>6</td>
+            <td><strong>~€470–600</strong></td>
+            <td><strong>~€760–1.060</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert-banner">
+      <span class="icon">💡</span>
+      <span>Hospedagem em Matera <em>dentro dos Sassi</em> custa mais mas a experiência de acordar na pedra antiga não tem preço. Pesquise no Booking.com com antecedência — opções como Sextantio Le Grotte della Civita ou Palazzo Gattini têm excelentes avaliações.</span>
+    </div>
+  </div>
+
+  <!-- ======================== CHECKLIST ======================== -->
+  <div id="tab-checklist" class="tab-panel">
+    <p style="font-size:14px;color:var(--muted);margin-bottom:20px">Marque os itens conforme reservar. Prioridades em negrito.</p>
+
+    <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">🔴 Urgente — reservar com 2–4 semanas</div>
+    <div class="checklist" style="margin-bottom:24px">
+      <div class="check-item">
+        <input type="checkbox" id="c1">
+        <label for="c1"><strong>Passeio de barco em Otranto (Dia 6)</strong><span>Salento Gite in Barca ou GetYourGuide · €75–90pp · Esgota rápido em junho</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c2">
+        <label for="c2"><strong>Tour guiado em Matera (Dia 3 ou 4)</strong><span>GetYourGuide ou Civitatis · €20–30pp · Reserve 2 semanas antes</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c3">
+        <label for="c3"><strong>Carro alugado em Bari (retirada Dia 3, devolução Dia 7)</strong><span>Booking.com, Rentalcars ou direto na locadora · 4–5 dias</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c4">
+        <label for="c4"><strong>Hospedagem em Matera nos Sassi</strong><span>Opções esgotam rápido · Buscar no Booking com antecedência</span></label>
+      </div>
+    </div>
+
+    <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">🟡 Importante — reservar com 1–2 semanas</div>
+    <div class="checklist" style="margin-bottom:24px">
+      <div class="check-item">
+        <input type="checkbox" id="c5">
+        <label for="c5">Hospedagem Polignano a Mare (Dias 1–2)<span>Hotéis com vista para o mar esgotam rápido</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c6">
+        <label for="c6">Hospedagem Otranto (Dias 4–6)<span>Procure perto do centro histórico</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c7">
+        <label for="c7">Jantar em Ristorante il Cavo (Polignano) — Dia 1<span>Reserve pelo TheFork ou telefone com antecedência</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c8">
+        <label for="c8">Jantar Trattoria del Caveoso (Matera) — Dia 3<span>Fecha às quartas; confirmar disponibilidade</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c9">
+        <label for="c9">Jantar Retro Gusto (Otranto) — Dia 5<span>Michelin-recomendado, fica cheio em fins de semana</span></label>
+      </div>
+    </div>
+
+    <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">🟢 Pode deixar para depois ou lá</div>
+    <div class="checklist">
+      <div class="check-item">
+        <input type="checkbox" id="c10">
+        <label for="c10">Casa Grotta di Vico Solitario (Matera)<span>Sem reserva necessária · €8 · Pagar na entrada</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c11">
+        <label for="c11">Baia dei Turchi (Otranto)<span>Grátis · Apenas estacionamento pago ~€5</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c12">
+        <label for="c12">Beach club Spiaggia degli Alimini<span>Sem reserva · Pagar no local ~€15–25</span></label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c13">
+        <label for="c13">Ingressos Lecce (Basílica, Piazza del Duomo)<span>Entrada gratuita nos monumentos principais</span></label>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const open = body.classList.toggle('open');
+    chevron.classList.toggle('open', open);
+  }
+</script>
+</body>
+</html>
